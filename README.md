@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Credora: Pasaporte de Habilidades Verificado en Solana
 
-## Getting Started
+Proyecto de hackathon (Dev3Pack). Plataforma donde instituciones, universidades, bootcamps y hackathons emiten credenciales de habilidades verificables. Cada credencial se registra como un hash en Solana, y un servicio de IA mejora la descripción y extrae las habilidades clave para construir un perfil profesional verificable.
 
-First, run the development server:
+## Funcionalidades
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- **Emisión de credenciales**: el emisor conecta su wallet, completa los datos del logro, genera la descripción con IA y firma el registro en Solana Devnet.
+- **Verificación pública**: cualquier persona puede comprobar en `/verify/[id]` la autenticidad, el emisor y el estado de una credencial.
+- **Pasaporte de habilidades**: perfil público en `/passport/[wallet]` con las credenciales verificadas de una persona.
+- **Panel del emisor**: gestión de credenciales emitidas en `/issuer/dashboard`.
+- Conexión con las wallets Phantom, Backpack y Solflare.
+
+## Tecnologías
+
+- Next.js 16, React 19 y TypeScript
+- Tailwind CSS 4 y componentes de estilo shadcn/ui
+- Solana Devnet, `@solana/web3.js` y Wallet Adapter
+- Programa en Rust con Anchor (`anchor/programs/credora_registry`) con las instrucciones `issue_credential` y `revoke_credential`
+- Supabase (PostgreSQL) para los metadatos
+- OpenAI o Groq para la generación con IA
+
+## Estructura
+
+```text
+app/          Páginas y rutas API de Next.js (ai, credentials, hash, issuers)
+components/   Componentes de interfaz
+lib/          Integraciones con Solana, Anchor, Supabase e IA
+anchor/       Programa de Solana en Rust
+supabase/     Esquema y migraciones de la base de datos
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Configuración
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. Copia `.env.local.example` a `.env.local` y completa las variables de Solana, Supabase, el proveedor de IA y la URL de la aplicación.
+2. Crea las tablas en Supabase con `supabase/schema.sql`. La documentación de la base de datos está en `supabase/DATABASE.md`.
+3. Despliega el programa de Anchor en Devnet y registra su ID en `NEXT_PUBLIC_PROGRAM_ID` y en `anchor/Anchor.toml`. Pendiente: el repositorio no documenta los pasos de despliegue del programa.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Ejecución
 
-## Learn More
+```bash
+npm install
+npm run dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+La aplicación queda disponible en `http://localhost:3000`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+La propuesta completa del proyecto, en inglés, está en `READMECREDORAIDEA.md`.
